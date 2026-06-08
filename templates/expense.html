@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Expense Management</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Segoe UI;
+        }
+
+        body{
+            background:#f4f7fc;
+            padding:30px;
+        }
+
+        h1{
+            color:#1e3a8a;
+            margin-bottom:20px;
+        }
+
+        .form-container{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            margin-bottom:20px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        input{
+            padding:10px;
+            margin:5px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            background:#1e3a8a;
+            color:white;
+            border:none;
+            padding:10px 15px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#152c68;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th{
+            background:#1e3a8a;
+            color:white;
+        }
+
+        th, td{
+            padding:12px;
+            border:1px solid #ddd;
+            text-align:left;
+        }
+
+        tr:nth-child(even){
+            background:#f9f9f9;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Expense Management</h1>
+
+    <div class="form-container">
+
+        <form method="POST" action="/add-expense">
+
+            <input
+                type="text"
+                name="expense_name"
+                placeholder="Expense Name"
+                required>
+
+            <input
+                type="number"
+                name="amount"
+                placeholder="Amount"
+                required>
+
+            <input
+                type="date"
+                name="date"
+                required>
+
+            <input
+                type="text"
+                name="description"
+                placeholder="Description">
+
+            <button type="submit">
+                Add Expense
+            </button>
+
+        </form>
+
+    </div>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Expense Name</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Description</th>
+        </tr>
+
+        {% for item in expenses %}
+
+        <tr>
+
+            <td>{{ item.id }}</td>
+
+            <td>{{ item.expense_name }}</td>
+
+            <td>₹{{ item.amount }}</td>
+
+            <td>{{ item.date }}</td>
+
+            <td>{{ item.description }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

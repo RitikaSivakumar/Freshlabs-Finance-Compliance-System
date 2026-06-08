@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Revenue Management</title>
+
+<style>
+
+body{
+    font-family:Segoe UI;
+    background:#f4f7fc;
+    padding:30px;
+}
+
+h1{
+    color:#1e3a8a;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+}
+
+button{
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    padding:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:20px;
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Revenue Management</h1>
+
+<form method="POST" action="/add-revenue">
+
+<input
+type="text"
+name="source"
+placeholder="Revenue Source"
+required>
+
+<input
+type="number"
+name="amount"
+placeholder="Amount"
+required>
+
+<input
+type="date"
+name="date"
+required>
+
+<input
+type="text"
+name="description"
+placeholder="Description">
+
+<button type="submit">
+Add Revenue
+</button>
+
+</form>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+<th>Source</th>
+<th>Amount</th>
+<th>Date</th>
+<th>Description</th>
+
+</tr>
+
+{% for item in revenues %}
+
+<tr>
+
+<td>{{ item.id }}</td>
+
+<td>{{ item.source }}</td>
+
+<td>₹{{ item.amount }}</td>
+
+<td>{{ item.date }}</td>
+
+<td>{{ item.description }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

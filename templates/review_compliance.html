@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Review Compliance</title>
+
+    <style>
+
+        body{
+            font-family:'Segoe UI';
+            background:#eef2ff;
+            padding:40px;
+        }
+
+        .container{
+            max-width:700px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            color:#1e3a8a;
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-top:15px;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:12px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            font-size:15px;
+        }
+
+        textarea{
+            height:120px;
+        }
+
+        .btn{
+            margin-top:20px;
+            background:#1e3a8a;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .btn:hover{
+            background:#16307a;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-bottom:20px;
+            background:#16a34a;
+            color:white;
+            text-decoration:none;
+            padding:10px 18px;
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<a href="/ceo-compliance" class="back-btn">
+    ← Back
+</a>
+
+<div class="container">
+
+    <h1>Compliance Review</h1>
+
+    <p>
+        <strong>Compliance:</strong>
+        {{ compliance.name }}
+        <br><br>
+
+<strong>Status:</strong>
+{{ compliance.status }}
+
+<br><br>
+
+<strong>Remarks:</strong>
+{{ compliance.remarks }}
+    </p>
+
+    <form method="POST">
+
+        <label>Approval Decision</label>
+
+        <select name="approval">
+
+            <option value="Approved">
+                Approved
+            </option>
+
+            <option value="Rejected">
+                Rejected
+            </option>
+
+            <option value="Pending">
+                Pending
+            </option>
+
+        </select>
+
+        <label>CEO Remarks</label>
+
+        <textarea
+            name="remarks"
+            placeholder="Enter CEO remarks"
+        >{{ compliance.ceo_remarks }}</textarea>
+
+        <label>Observations</label>
+
+        <textarea
+            name="observations"
+            placeholder="Enter observations"
+        >{{ compliance.observations }}</textarea>
+
+        <button
+            type="submit"
+            class="btn">
+
+            Save Review
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

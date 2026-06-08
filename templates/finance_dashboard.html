@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<head>
+
+<title>Freshlabs Finance Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI';
+}
+
+body{
+    background:#f4f7fc;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+    background:#172554;
+    padding:25px;
+}
+
+.sidebar h2{
+    color:white;
+    margin-bottom:10px;
+}
+
+.sidebar p{
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:14px;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+.sidebar a:hover{
+    background:#1e40af;
+}
+
+.main{
+    margin-left:250px;
+    padding:40px;
+}
+
+.banner{
+    background:linear-gradient(90deg,#1e3a8a,#2563eb);
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:gray;
+}
+
+.card h1{
+    color:#1e3a8a;
+    margin-top:10px;
+}
+
+.quick-actions{
+    margin-top:30px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn{
+    display:inline-block;
+    background:#1e3a8a;
+    color:white;
+    padding:12px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    margin-right:10px;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+<script>
+
+new Chart(
+    document.getElementById("financeChart"),
+    {
+        type: "bar",
+
+        data: {
+            labels: [
+                "Revenue",
+                "Expense"
+            ],
+
+            datasets: [{
+                label: "Finance Overview",
+
+                data: [
+                    {{ total_revenue }},
+                    {{ total_expense }}
+                ]
+            }]
+        }
+    }
+);
+
+</script>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Freshlabs</h2>
+
+<p>Finance Portal</p>
+
+<a href="/finance">Dashboard</a>
+
+<a href="/compliance">Compliance</a>
+
+<a href="/documents">Documents</a>
+
+<a href="/revenue">Revenue</a>
+
+<a href="/expense">Expenses</a>
+
+<a href="/audit">Audit Queries</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="banner">
+
+    <h1>Finance Command Center</h1>
+
+    <p>
+    Manage revenue, expenses, compliance and documents from one place.
+    </p>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Revenue</h3>
+<h1>₹{{ total_revenue }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Total Expenses</h3>
+<h1>₹{{ total_expense }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Pending Taxes</h3>
+<h1>{{ pending_count }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Compliance Records</h3>
+<h1>{{ compliance_count }}</h1>
+    </div>
+
+</div>
+
+<div class="quick-actions">
+
+    <h2>Quick Actions</h2>
+
+    <br>
+
+    <a href="/revenue" class="btn">
+        Add Revenue
+    </a>
+
+    <a href="/expense" class="btn">
+        Add Expense
+    </a>
+
+    <a href="/compliance" class="btn">
+        Manage Compliance
+    </a>
+
+    <a href="/documents" class="btn">
+        Upload Documents
+    </a>
+
+</div>
+<div class="card" style="margin-top:20px;padding:20px;">
+    <h2>Finance Overview</h2>
+    <canvas id="financeChart"></canvas>
+</div>
+
+</div>
+
+</body>
+</html>

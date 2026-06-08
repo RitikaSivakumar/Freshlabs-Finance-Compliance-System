@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Document Management</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI;
+}
+
+body{
+    background:#f4f7fc;
+    padding:30px;
+}
+
+h1{
+    color:#1e3a8a;
+    margin-bottom:20px;
+}
+
+.form-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+    padding:10px;
+    margin:5px;
+}
+
+button{
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:left;
+}
+
+tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Document Management</h1>
+
+<div class="form-box">
+
+<form
+method="POST"
+action="/upload-document"
+enctype="multipart/form-data">
+
+<input
+type="text"
+name="document_name"
+placeholder="Document Name"
+required>
+
+<input
+type="file"
+name="file"
+required>
+
+<button type="submit">
+Upload Document
+</button>
+
+</form>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Document Name</th>
+
+<th>File Name</th>
+
+<th>Upload Date</th>
+
+</tr>
+
+{% for item in docs %}
+
+<tr>
+
+<td>{{ item.id }}</td>
+
+<td>{{ item.document_name }}</td>
+
+<td>{{ item.filename }}</td>
+
+<td>{{ item.upload_date }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

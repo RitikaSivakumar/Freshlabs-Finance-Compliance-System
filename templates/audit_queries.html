@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Audit Queries</title>
+
+<style>
+
+body{
+    font-family:Segoe UI;
+    padding:30px;
+    background:#f4f7fc;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+}
+
+button{
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    padding:8px 12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Audit Queries</h1>
+
+<form method="POST" action="/add-query">
+
+<input
+type="text"
+name="compliance_name"
+placeholder="Compliance Name"
+required>
+
+<input
+type="text"
+name="question"
+placeholder="Auditor Question"
+required>
+
+<button type="submit">
+Raise Query
+</button>
+
+</form>
+
+<br>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Compliance</th>
+
+<th>Question</th>
+
+<th>Reply</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for item in queries %}
+
+<tr>
+
+<td>{{ item.id }}</td>
+
+<td>{{ item.compliance_name }}</td>
+
+<td>{{ item.question }}</td>
+
+<td>{{ item.reply }}</td>
+
+<td>
+
+<a href="/reply-query/{{ item.id }}">
+<button>
+Reply
+</button>
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

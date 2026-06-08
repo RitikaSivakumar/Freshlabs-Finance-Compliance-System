@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edit Compliance</title>
+
+</head>
+
+<body>
+
+<h1>Edit Compliance</h1>
+
+<form method="POST">
+
+<p><b>{{ compliance.name }}</b></p>
+
+<label>Status</label><br>
+
+<select name="status">
+    <option value="Pending">Pending</option>
+    <option value="Paid">Paid</option>
+    <option value="Overdue">Overdue</option>
+</select>
+
+<br><br>
+
+<label>Month</label><br>
+
+<input
+    type="text"
+    name="month"
+    value="{{ compliance.month }}"
+>
+
+<br><br>
+
+<label>Year</label><br>
+
+<input
+    type="number"
+    name="year"
+    value="{{ compliance.year }}"
+>
+
+<br><br>
+
+<label>Category</label><br>
+
+<select name="category">
+    <option>Monthly</option>
+    <option>Quarterly</option>
+    <option>Annual</option>
+</select>
+
+<br><br>
+
+<label>Payment Date</label><br>
+
+<input
+    type="text"
+    name="payment_date"
+    value="{{ compliance.payment_date }}"
+>
+
+<br><br>
+
+<label>Challan Number</label><br>
+
+<input
+    type="text"
+    name="challan_number"
+    value="{{ compliance.challan_number }}"
+>
+
+<br><br>
+
+<label>Remarks</label><br>
+
+<input
+    type="text"
+    name="remarks"
+    value="{{ compliance.remarks }}"
+>
+
+<br><br>
+
+<button type="submit">
+    Update Compliance
+</button>
+
+</form>
+
+</body>
+
+</html>

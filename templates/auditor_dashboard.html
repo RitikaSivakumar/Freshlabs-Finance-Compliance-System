@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Freshlabs Auditor Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI';
+}
+
+body{
+    background:#f4f7fc;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+    background:#172554;
+    padding:25px;
+}
+
+.sidebar h2{
+    color:white;
+    margin-bottom:10px;
+}
+
+.sidebar p{
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:14px;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+.sidebar a:hover{
+    background:#1e40af;
+}
+
+.main{
+    margin-left:250px;
+    padding:40px;
+}
+
+.banner{
+    background:linear-gradient(90deg,#1e3a8a,#2563eb);
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:gray;
+}
+
+.card h1{
+    color:#1e3a8a;
+    margin-top:10px;
+}
+
+.table-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f8faff;
+}
+
+.btn{
+    background:#1e3a8a;
+    color:white;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:8px;
+    display:inline-block;
+    margin-top:20px;
+}
+
+.paid{
+    color:green;
+    font-weight:bold;
+}
+
+.pending{
+    color:orange;
+    font-weight:bold;
+}
+
+.overdue{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<img
+src="{{ url_for('static', filename='images/freshlab.png') }}"
+style="width:80px;margin-bottom:15px;">
+
+<h2>Freshlabs</h2>
+
+<p>Auditor Portal</p>
+
+<a href="/auditor">Dashboard</a>
+
+<a href="/audit">Audit Queries</a>
+
+<a href="/compliance">Compliance Records</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="banner">
+
+    <h1>Audit Review Center</h1>
+
+    <p>
+    Monitor compliance records and management approvals.
+    </p>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Compliances</h3>
+        <h1>{{ compliances|length }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Audit Reviews</h3>
+        <h1>{{ compliances|length }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Active Records</h3>
+        <h1>{{ compliances|length }}</h1>
+    </div>
+
+</div>
+
+<div class="table-box">
+
+    <h2>Compliance Review Table</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Compliance</th>
+            <th>Status</th>
+            <th>Criticality</th>
+            <th>Approval</th>
+            <th>CEO Remarks</th>
+            <th>Observations</th>
+        </tr>
+
+        {% for item in compliances %}
+
+        <tr>
+
+            <td>{{ item.id }}</td>
+
+            <td>{{ item.name }}</td>
+
+            <td>
+
+                {% if item.status == "Paid" %}
+                    <span class="paid">● Paid</span>
+
+                {% elif item.status == "Pending" %}
+                    <span class="pending">● Pending</span>
+
+                {% else %}
+                    <span class="overdue">● Overdue</span>
+                {% endif %}
+
+            </td>
+
+            <td>{{ item.criticality }}</td>
+
+            <td>{{ item.finance_head_approval }}</td>
+
+            <td>{{ item.ceo_remarks or "None" }}</td>
+
+            <td>{{ item.observations or "None" }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/audit" class="btn">
+        Open Audit Queries
+    </a>
+
+</div>
+
+</div>
+
+</body>
+</html>
