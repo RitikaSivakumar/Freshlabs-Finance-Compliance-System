@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html>
 
 <head>
@@ -149,112 +148,112 @@ tr:hover{
 
 <div class="sidebar">
 
-<img
-src="{{ url_for('static', filename='images/freshlab.png') }}"
-style="width:80px;margin-bottom:15px;">
+    <img
+    src="{{ url_for('static', filename='images/freshlab.png') }}"
+    style="width:80px;margin-bottom:15px;">
 
-<h2>Freshlabs</h2>
+    <h2>Freshlabs</h2>
 
-<p>Auditor Portal</p>
+    <p>Auditor Portal</p>
 
-<a href="/auditor">Dashboard</a>
+    <a href="/auditor">Dashboard</a>
 
-<a href="/audit">Audit Queries</a>
+    <a href="/audit">Audit Queries</a>
 
-<a href="/compliance">Compliance Records</a>
+    <a href="/compliance">Compliance Records</a>
 
-<a href="/logout">Logout</a>
+    <a href="/logout">Logout</a>
 
 </div>
 
 <div class="main">
 
-<div class="banner">
+    <div class="banner">
 
-    <h1>Audit Review Center</h1>
+        <h1>Audit Review Center</h1>
 
-    <p>
-    Monitor compliance records and management approvals.
-    </p>
+        <p>
+        Monitor compliance records and management approvals.
+        </p>
 
-</div>
-
-<div class="cards">
-
-    <div class="card">
-        <h3>Total Compliances</h3>
-        <h1>{{ compliances|length }}</h1>
     </div>
 
-    <div class="card">
-        <h3>Audit Reviews</h3>
-        <h1>{{ compliances|length }}</h1>
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Compliances</h3>
+            <h1>{{ total_compliances }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Audit Reviews Pending</h3>
+            <h1>{{ audit_reviews }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Active Records</h3>
+            <h1>{{ active_records }}</h1>
+        </div>
+
     </div>
 
-    <div class="card">
-        <h3>Active Records</h3>
-        <h1>{{ compliances|length }}</h1>
+    <div class="table-box">
+
+        <h2>Compliance Review Table</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Compliance</th>
+                <th>Status</th>
+                <th>Criticality</th>
+                <th>Approval</th>
+                <th>CEO Remarks</th>
+                <th>Observations</th>
+            </tr>
+
+            {% for item in compliances %}
+
+            <tr>
+
+                <td>{{ item.id }}</td>
+
+                <td>{{ item.name }}</td>
+
+                <td>
+
+                    {% if item.status == "Paid" %}
+                        <span class="paid">● Paid</span>
+
+                    {% elif item.status == "Pending" %}
+                        <span class="pending">● Pending</span>
+
+                    {% else %}
+                        <span class="overdue">● Overdue</span>
+                    {% endif %}
+
+                </td>
+
+                <td>{{ item.criticality }}</td>
+
+                <td>{{ item.finance_head_approval }}</td>
+
+                <td>{{ item.ceo_remarks or "None" }}</td>
+
+                <td>{{ item.observations or "None" }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <a href="/audit" class="btn">
+            Open Audit Queries
+        </a>
+
     </div>
-
-</div>
-
-<div class="table-box">
-
-    <h2>Compliance Review Table</h2>
-
-    <table>
-
-        <tr>
-            <th>ID</th>
-            <th>Compliance</th>
-            <th>Status</th>
-            <th>Criticality</th>
-            <th>Approval</th>
-            <th>CEO Remarks</th>
-            <th>Observations</th>
-        </tr>
-
-        {% for item in compliances %}
-
-        <tr>
-
-            <td>{{ item.id }}</td>
-
-            <td>{{ item.name }}</td>
-
-            <td>
-
-                {% if item.status == "Paid" %}
-                    <span class="paid">● Paid</span>
-
-                {% elif item.status == "Pending" %}
-                    <span class="pending">● Pending</span>
-
-                {% else %}
-                    <span class="overdue">● Overdue</span>
-                {% endif %}
-
-            </td>
-
-            <td>{{ item.criticality }}</td>
-
-            <td>{{ item.finance_head_approval }}</td>
-
-            <td>{{ item.ceo_remarks or "None" }}</td>
-
-            <td>{{ item.observations or "None" }}</td>
-
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-    <a href="/audit" class="btn">
-        Open Audit Queries
-    </a>
-
-</div>
 
 </div>
 

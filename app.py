@@ -30,8 +30,8 @@ with app.app_context():
 
         compliances = []
 
-        for year in range(2026, 2031):
-
+        for year in [datetime.now().year]:
+ 
             for month in months:
 
                 compliances.append(
@@ -276,9 +276,22 @@ def auditor():
 
     compliances = Compliance.query.all()
 
+    total_compliances = len(compliances)
+
+    audit_reviews = Compliance.query.filter(
+        Compliance.status == "Pending"
+    ).count()
+
+    active_records = Compliance.query.filter(
+        Compliance.status != "Completed"
+    ).count()
+
     return render_template(
         "auditor_dashboard.html",
-        compliances=compliances
+        compliances=compliances,
+        total_compliances=total_compliances,
+        audit_reviews=audit_reviews,
+        active_records=active_records
     )
 
 @app.route("/ceo")
@@ -455,6 +468,9 @@ def edit_compliance(id):
 @app.route("/audit")
 def audit():
 
+    if session.get("role") not in ["finance", "auditor", "ceo"]:
+        return redirect("/")
+
     queries = AuditQuery.query.all()
 
     return render_template(
@@ -465,6 +481,20 @@ def audit():
 
 @app.route("/add-query", methods=["POST"])
 def add_query():
+
+    if session.get("role") != "auditor":
+        return redirect("/")
+
+    query = AuditQuery(
+        compliance_name=request.form["compliance_name"],
+        question=request.form["question"],
+        reply="Pending"
+    )
+
+    db.session.add(query)
+    db.session.commit()
+
+    return redirect("/audit")
 
     query = AuditQuery(
         compliance_name=request.form["compliance_name"],
@@ -495,6 +525,18 @@ def reply_query(id):
         "reply_query.html",
         query=query
     )
+@app.route("/delete-query/<int:id>")
+def delete_query(id):
+
+    if session.get("role") != "auditor":
+        return redirect("/")
+
+    query = AuditQuery.query.get_or_404(id)
+
+    db.session.delete(query)
+    db.session.commit()
+
+    return redirect("/audit")
 # ---------------- REVENUE ----------------
 
 @app.route("/revenue")

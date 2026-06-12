@@ -1,25 +1,179 @@
+
 <!DOCTYPE html>
 <html>
 
+<head>
+
+    <title>Finance Reply</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:#f4f7fc;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .container{
+            width:700px;
+            background:white;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            color:#1e3a8a;
+            margin-bottom:25px;
+        }
+
+        .box{
+            background:#f8fafc;
+            border-left:5px solid #2563eb;
+            padding:15px;
+            margin-bottom:25px;
+            border-radius:8px;
+        }
+
+        .label{
+            font-weight:bold;
+            color:#374151;
+            margin-bottom:8px;
+        }
+
+        .question{
+            color:#111827;
+            font-size:17px;
+        }
+
+        textarea{
+            width:100%;
+            height:180px;
+            padding:15px;
+            border:1px solid #d1d5db;
+            border-radius:10px;
+            resize:none;
+            font-size:15px;
+            margin-top:10px;
+            margin-bottom:20px;
+        }
+
+        .buttons{
+            display:flex;
+            gap:15px;
+        }
+
+        .submit-btn{
+
+            background:#1e3a8a;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:15px;
+
+        }
+
+        .submit-btn:hover{
+
+            background:#2563eb;
+
+        }
+
+        .back-btn{
+
+            background:#6b7280;
+            color:white;
+            text-decoration:none;
+            padding:12px 25px;
+            border-radius:8px;
+
+        }
+
+        .back-btn:hover{
+
+            background:#4b5563;
+
+        }
+
+    </style>
+
+</head>
+
 <body>
 
-<h1>Finance Reply</h1>
+<div class="container">
 
-<form method="POST">
+    <h1>Finance Department Reply</h1>
 
-<p>{{ query.question }}</p>
+    <div class="box">
 
-<input
-type="text"
-name="reply"
-placeholder="Finance Reply"
-required>
+        <div class="label">
+            Compliance
+        </div>
 
-<button type="submit">
-Submit Reply
-</button>
+        <div class="question">
+            {{ query.compliance_name }}
+        </div>
 
-</form>
+    </div>
+
+    <div class="box">
+
+        <div class="label">
+            Auditor Query
+        </div>
+
+        <div class="question">
+            {{ query.question }}
+        </div>
+
+    </div>
+
+    <form method="POST">
+
+        <label class="label">
+            Finance Reply
+        </label>
+
+        <textarea
+            name="reply"
+            placeholder="Type your reply here..."
+            required>{{ query.reply if query.reply != "Pending" else "" }}</textarea>
+
+        <div class="buttons">
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                Submit Reply
+
+            </button>
+
+            <a
+                href="/audit"
+                class="back-btn">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
 
 </body>
 
